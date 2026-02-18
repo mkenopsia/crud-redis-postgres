@@ -28,7 +28,7 @@ public class BookService {
         return bookDto;
     }
 
-    @Transactional
+    @Transactional(readOnly = true)
     public BookDto getBook(final String name) {
         if(cacheBookRepository.existsById(name)) {
             BookCacheInfo info = cacheBookRepository.findById(name).get();
